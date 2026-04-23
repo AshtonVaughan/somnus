@@ -1,0 +1,39 @@
+[project]
+name = "somnus"
+version = "0.0.1"
+description = "AI-driven reverse engineering agent"
+requires-python = ">=3.11"
+dependencies = [
+    "httpx>=0.27.0",
+    "angr>=9.2.130",
+    "frida>=16.5.0",
+    "frida-tools>=13.0.0",
+    "pwntools>=4.13.0",
+    "r2pipe>=1.9.4",
+    "pydantic>=2.9.0",
+    "rich>=13.9.0",
+    "typer>=0.15.0",
+    "lief>=0.15.0",
+    "capstone>=5.0.3",
+    "pyelftools>=0.31",
+    "pefile>=2024.8.26",
+]
+
+[project.optional-dependencies]
+ghidra = ["pyghidra>=2.0.0"]
+tui = ["textual>=0.80.0"]
+dev = ["pytest>=8.3.0", "pytest-asyncio>=0.24.0", "ruff>=0.7.0", "mypy>=1.13.0"]
+
+[project.scripts]
+somnus = "somnus.cli.main:app"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
